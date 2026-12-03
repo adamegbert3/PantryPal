@@ -10,32 +10,30 @@
 </body>
 </html>
 
+<!-- 2. [My Pantry — pantry.html]
+
+Its job: show what someone currently has and let them manage it.
+- Heading: “My Pantry.”
+- An Add Item button near the top.
+- A list of saved items. Each item should show:
+  - Item name.
+  - Quantity and unit, such as “2 cans.”
+  - Category and location.
+  - Stock status written in words: “In stock,” “Running low,” or “Out of stock.”
+  - Expiration date, if one was entered.
+- Three actions for each item: Edit, Delete, and Add to Shopping List.
+- A helpful empty-pantry message.
 
 
+For example:
+Black Beans
+2 cans · Canned Goods · Pantry
+Running low — minimum desired: 3 cans
+Edit | Delete | Add to Shopping List
 
 
-
-<!-- 
-This would probably be the core page.
-
-Display all the food currently in the kitchen.
-Item	Category	Quantity	Status
-Milk	Dairy	1	⚠️ Low
-Pasta	Pantry	4	✅ Good
-Eggs	Dairy	0	❌ Out
-Apples	Produce	6	✅ Good
-
-
-Users could:
-- Search items
-- Filter by category
-- Change quantity
-- Edit an item
-- Delete an item
-- Add an item to the shopping list
-Clicking an item could take you to something like:
-
-item.html?id=123
-
-👆 That's your URL parameter requirement!
--->
+Use these simple stock rules:
+- Quantity is zero → out of stock.
+- Quantity is above zero but at or below the minimum → running low.
+- Quantity is above the minimum → in stock.
+This page can fetch your sample JSON data on the first visit, then use the saved pantry afterward. -->

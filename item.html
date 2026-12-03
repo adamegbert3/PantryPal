@@ -31,17 +31,6 @@
             <h3>Minimum Quantity Desired:</h3>
             <label for="minQuantity">Minimum Quantity Desired:</label>
             <input type="text" id="minQuantity" name="minQuantity" placeholder="Type minimum quantity here">
-
-
-            <h3>Barcode:</h3>
-            <label for="barcode">Barcode:</label>
-            <input type="text" id="barcode" name="barcode" placeholder="Type barcode here">
-
-
-            <h3>Brand:</h3>
-            <label for="brand">Brand:</label>
-            <input type="text" id="brand" name="brand" placeholder="Type brand here">
-
         </div>
     </section>
 
@@ -49,9 +38,7 @@
         <h1>Sample Item</h1>
 
         <h4>BRAND:</h4>
-        <p>Sample Brand</p>
-        <h4>BARCODE:</h4>
-        <p>Sample Barcode</p>
+        <p>____brand_____</p>
         <h4>EXPIRATION DATE:</h4>
         <label for="start-date">Select Date:</label>
         <input type="date" id="start-date" name="start-date">
@@ -75,51 +62,28 @@
 </body>
 </html>
 
-<!-- 
-Fields could include:
+<!-- 3. [Add/Edit Item — item.html](/Users/adamegbert/git/PantryPal/item.html)
 
-Item name*
-Milk
+Its job: handle both creating an item and changing an existing one.
 
-Category*
-Dairy ▼
+I’d use this form:
+Field	Suggested control	Required?
+Item name	Text box	Yes
+Category	Dropdown: Produce, Dairy, Canned Goods, etc.	Yes
+Location	Dropdown: Pantry, Refrigerator, Freezer	Yes
+Quantity on hand	Number, zero or greater	Yes
+Unit	Dropdown: items, cans, bags, gallons, etc.	Yes
+Minimum quantity desired	Number, zero or greater	Yes; default to zero
+Expiration date	Date picker	Optional
 
-Quantity*
-2
 
-Unit
-Gallons ▼
+Below the fields:
+- Save Item or Save Changes.
+- Cancel, returning to the pantry.
+- Clear validation messages beside any problem fields.
+The same page has two modes:
+- item.html → blank form headed “Add Item.”
+- item.html?id=123 → filled-in form headed “Edit Item.”
+Saving should update local storage and return to the pantry. Cancel should leave the saved data unchanged. An unknown item ID should show a helpful message and a link back.
 
-Minimum quantity
-1
-
-Expiration date
-10/30/2026
-
-Location
-Refrigerator ▼
-
-☐ Add to shopping list when low
-
-[Save Item]
-Validation
-You could require:
-- Item name can't be blank
-- Category must be selected
-- Quantity can't be negative
-- Minimum quantity can't be negative
-- Expiration date must be valid
-You could use this page for both adding AND editing.
-
-For example:
-
-item.html
-
-means add a new item, while:
-
-item.html?id=123
-
-means edit item #123.
-
-That gives you another meaningful use of URL parameters. 
--->
+This gives you your validated form and URL-parameter requirements. -->
