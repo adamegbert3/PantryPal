@@ -1,10 +1,11 @@
 
 
 :root {
-  --primary-color: #ff0000;
-  --secondary-color: #00ff15;
-  --success-color: #caf5ba;
-  --danger-color: #8f232e;
-  --warning-color: #ffc107;
-  --background-color: #893737;
+    --primary-color: #166534;
+    --secondary-color: #991b1b;
+    --success-color: #dcfce7;
+    --danger-color: #7f1d1d;
+    --warning-color: #d97706;
+    --background-color: #fffaf0;
+    --text-color: #1f2937;
 }

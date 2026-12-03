@@ -4,9 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pantry Pal - Shopping</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/shopping.js" defer></script>
 </head>
+
 <body>
-    
+    <header>
+    <h1>PantryPal</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="pantry.html">Pantry</a>
+        <a href="shopping.html">Shopping List</a>
+        <a href="item.html">Add Item</a>
+    </nav>
+    </header>
+
+    <main>
+    <h2>Shopping List</h2>
+    <p>Check items off as you buy them.</p>
+    <p id="to_pantry">Want to add something to the pantry?</p>
+    <a href="pantry.html">View Pantry</a>
+
+    <button id="restore-items" type="button">
+    Restore Sample Items
+</button>
+
+    <ul id="shopping-list">
+</ul>
+
+    <progress id="shopping-progress" value="0" max="100"></progress>
+    <p id="progress-text">0% complete</p>
+
+    <section id="shopping-list">
+        <!-- JS will place shopping items here -->
+    </section>
+</main>
 </body>
 </html>
 
