@@ -1,0 +1,38 @@
+[
+{
+  "id": 1,
+  "name": "Rice",
+  "quantity": 2,
+  "location": "Shelf A"
+},
+{
+    "id": 2,
+    "name": "Granola Bars",
+    "quantity": 25,
+    "location": "Pantry"
+},
+{
+    "id": 3,
+    "name": "Pepperoni",
+    "quantity": 3,
+    "location": "Fridge"
+},
+{
+    "id": 4,
+    "name": "String Cheese",
+    "quantity": 10,
+    "location": "Fridge"
+},
+{
+    "id": 5,
+    "name": "Milk",
+    "quantity": 2,
+    "location": "Fridge"
+},
+{
+    "id": 6,
+    "name": "Bread",
+    "quantity": 1,
+    "location": "Bread Drawer"
+}
+]

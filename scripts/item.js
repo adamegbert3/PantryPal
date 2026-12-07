@@ -1,0 +1,1 @@
+import { getPantryItems } from "./pantry-data.js";
