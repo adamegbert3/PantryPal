@@ -1,26 +1,88 @@
-import { getPantryItems } from "./pantry-data.js";
+import { getPantryItems, savePantryItems } from "./pantry-data.js";
+
+const pantryList = document.querySelector("#pantry-list");
+
+const deleteDialog = document.querySelector("#delete-dialog");
+const deleteMessage = document.querySelector("#delete-message");
+const confirmDeleteButton = document.querySelector("#confirm-delete");
+
+let itemToDelete = null;
 
 getPantryItems()
   .then((items) => {
-    const pantryList = document.querySelector("#pantry-list");
+    // add empty text if nothing there
+    if (items.length === 0) {
+  pantryList.innerHTML = "<p>Your pantry is hungry.</p>";
+  return;
+}
 
-    getPantryItems()
-    .then((items) => {
-        pantryList.innerHTML = items
-        .map(
-            (item) => `
-            <article class="pantry-item">
-                <h3>${item.name}</h3>
-                <p>Quantity: ${item.quantity}</p>
-                <p>Location: ${item.location}</p>
-            </article>
-            `
-        )
-        .join("");
-    })
-    .catch((error) => {
-  pantryList.textContent =
-    "Sorry, the pantry aren't loading.";
-  console.error(error);
-});
+    pantryList.innerHTML = items
+      .map(
+        (item) => `
+          <article class="pantry-item">
+            <h3>${item.name}</h3>
+            <p>Quantity: ${item.quantity}</p>
+            <p>Location: ${item.location}</p>
+            <button class="delete-button" data-id="${item.id}">
+              Delete
+            </button>
+          </article>
+        `
+      )
+      .join("");
   })
+  .catch((error) => {
+    pantryList.textContent = "Sorry, the pantry isn't loading.";
+    console.error(error);
+  });
+
+
+
+pantryList.addEventListener("click", async (event) => {
+  if (!event.target.matches(".delete-button")) {
+    return;
+  }
+
+  const itemId = Number(event.target.dataset.id);
+  const items = await getPantryItems();
+
+  const selectedItem = items.find((item) => item.id === itemId);
+
+itemToDelete = {
+  item: selectedItem,
+  article: event.target.closest(".pantry-item"),
+};
+
+  deleteMessage.textContent = `Delete ${selectedItem.name}?`;
+  deleteDialog.showModal();
+
+  // const remainingItems = items.filter((item) => item.id !== itemId);
+
+  // savePantryItems(remainingItems);
+
+  // event.target.closest(".pantry-item").remove();
+});
+
+confirmDeleteButton.addEventListener("click", async (event) => {
+  event.preventDefault();
+
+  if (!itemToDelete) {
+    return;
+  }
+
+  const items = await getPantryItems();
+
+  const remainingItems = items.filter(
+    (item) => item.id !== itemToDelete.item.id
+  );
+
+  savePantryItems(remainingItems);
+  itemToDelete.article.remove();
+
+  if (remainingItems.length === 0) {
+  pantryList.innerHTML = "<p>Your pantry is hungry.</p>";
+}
+
+  deleteDialog.close();
+  itemToDelete = null;
+});
