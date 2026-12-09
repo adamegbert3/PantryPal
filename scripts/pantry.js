@@ -23,6 +23,8 @@ getPantryItems()
             <h3>${item.name}</h3>
             <p>Quantity: ${item.quantity}</p>
             <p>Location: ${item.location}</p>
+            <a href="item.html?id=${item.id}">Edit</a>
+            <a href="shopping.html?item=${item.id}">Add to Shopping List</a>
             <button class="delete-button" data-id="${item.id}">
               Delete
             </button>
