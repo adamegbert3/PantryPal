@@ -5,14 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pantry Pal - Shopping</title>
     <link rel="stylesheet" href="styles/style.css">
-    <script src="scripts/shopping.js" defer></script>
+    <script type="module" src="scripts/shopping.js"></script>
 </head>
 
 <body>
     <header>
     <h1>PantryPal</h1>
 
-    <nav>
+    <button id="menu-button" aria-label="Open navigation">
+        Menu
+    </button>
+
+    <nav id="nav-menu">
         <a href="index.html">Home</a>
         <a href="pantry.html">Pantry</a>
         <a href="shopping.html">Shopping List</a>
@@ -35,10 +39,6 @@
 
     <progress id="shopping-progress" value="0" max="100"></progress>
     <p id="progress-text">0% complete</p>
-
-    <section id="shopping-list">
-        <!-- JS will place shopping items here -->
-    </section>
 </main>
 </body>
 </html>

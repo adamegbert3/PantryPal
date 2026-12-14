@@ -1,3 +1,46 @@
+import { getPantryItems } from "./pantry-data.js";
+const urlParams = new URLSearchParams(window.location.search);
+const itemId = urlParams.get("item");
+
+async function findPantryItem() {
+    if (!itemId) {
+        return;
+    }
+
+    const pantryItems = await getPantryItems();
+    const pantryItem = pantryItems.find(
+        item => item.id === Number(itemId)
+    );
+
+    console.log(pantryItem);
+
+    if (!pantryItem) {
+    return;
+}
+
+const alreadyOnList = shoppingData.some(
+    item => item.name === pantryItem.name
+);
+
+if (alreadyOnList) {
+    return;
+}
+
+shoppingData.push({
+    name: pantryItem.name,
+    checked: false
+});
+
+saveShoppingData();
+displayItems();
+}
+
+const menuButton = document.querySelector("#menu-button");
+const navMenu = document.querySelector("#nav-menu");
+
+menuButton.addEventListener("click", function () {
+    navMenu.classList.toggle("show");
+});
 
 const progressBar = document.querySelector("#shopping-progress");
 const progressText = document.querySelector("#progress-text");
@@ -37,6 +80,8 @@ let shoppingData = [
     }
 ];
 
+
+
 // console.log(shoppingList);
 
 if (localStorage.getItem("shoppingData") === null) {
@@ -49,6 +94,13 @@ const shoppingListElement = document.querySelector("#shopping-list");
 
 function displayItems() {
     shoppingListElement.innerHTML = "";
+    if (shoppingData.length === 0) {
+    const emptyMessage = document.createElement("li");
+    emptyMessage.textContent = "Your shopping list is empty, you must have just gone shopping!";
+    shoppingListElement.appendChild(emptyMessage);
+    updateProgress();
+    return;
+}
 
     for (let item of shoppingData) {
         let newItem = document.createElement("li");
@@ -107,3 +159,4 @@ displayItems();
 
 updateProgress();
 
+findPantryItem();

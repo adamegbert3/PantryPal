@@ -112,3 +112,27 @@ button {
 input {
   color: white;
 }
+
+#menu-button {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    #menu-button {
+        display: block;
+    }
+
+    #nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+    }
+
+    #nav-menu.show {
+        display: flex;
+    }
+}
