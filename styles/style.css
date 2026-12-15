@@ -7,7 +7,7 @@ html {
 }
 
 header {
-    background-color: var(--danger-color);
+    background-color: var(--header-color);
     color: white;
     padding: 1rem;
     text-align: center;
@@ -30,34 +30,41 @@ li div {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.5rem;
+    padding: 12px 12px, 12px, 12px;
     border-bottom: 1px solid #ccc;
 }
 
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
 #add_item {
-    background-color: var(--success-color);
+    background-color: var(--soft-green);
     padding: 10px;
     margin: 10px;
     border-radius: 5px;
 }
 #add_item_buttons {
-    background-color: var(--success-color);
-    padding: 10px;
+    padding: 10px 10px 10px 10px;
     margin: 10px;
     border-radius: 5px;
+    
 }
 
 #add_item input {
     padding: 5px;
     margin-right: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #000000;
+    color: black;
     border-radius: 5px;
-    background-color: var(--primary-color);
+    /* background-color: var(--soft-green); */
 }
 #add_item_buttons input {
     padding: 5px;
     margin-right: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #000000;
     border-radius: 5px;
     background-color: var(--primary-color);
 }
@@ -71,6 +78,8 @@ li div {
     padding: 5px 10px;
     border-radius: 5px;
     cursor: pointer;
+    font-size: 25px;
+    padding: 10px 10px 10px 10px;
 }
 
 * {
@@ -93,7 +102,7 @@ main {
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 1.5rem;
     justify-content: center;
 }
 
@@ -106,7 +115,7 @@ nav a {
 input,
 button {
     max-width: 100%;
-    padding: 0.5rem;
+    padding: 20px;
 }
 
 input {
@@ -151,4 +160,56 @@ input {
 
 main {
     animation: popIn 0.5s ease-out;
+}
+
+#status-message {
+    color: var(--success-color);
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.pantry-item a {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+main a {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    margin: 10px 10px 10px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 25px;
+    padding: 10px 10px 10px 10px;
+}
+
+main li {
+    padding: 20px;
+}
+
+.delete-button {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 25px;
+}
+
+main button {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 5px 10px 10px 10px;
+    margin: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
 }

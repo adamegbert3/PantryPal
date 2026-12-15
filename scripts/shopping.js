@@ -121,7 +121,7 @@ function displayItems() {
 
         let removeButton = document.createElement("button");
         removeButton.type = "button";
-        removeButton.textContent = "Remove";
+        removeButton.textContent = "Delete";
 
         removeButton.addEventListener("click", function () {
             let itemIndex = shoppingData.indexOf(item);
@@ -137,23 +137,6 @@ function displayItems() {
 
     updateProgress();
 }
-const restoreButton = document.querySelector("#restore-items");
-
-restoreButton.addEventListener("click", function () {
-    shoppingData = [
-        {
-            name: "Milk",
-            checked: false
-        },
-        {
-            name: "Bread",
-            checked: false
-        }
-    ];
-
-    saveShoppingData();
-    displayItems();
-});
 
 displayItems();
 

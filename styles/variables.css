@@ -3,9 +3,11 @@
 :root {
     --primary-color: #166534;
     --secondary-color: #991b1b;
-    --success-color: #dcfce7;
+    --success-color: #12b04a;
     --danger-color: #7f1d1d;
     --warning-color: #d97706;
     --background-color: #fffaf0;
     --text-color: #1f2937;
+    --header-color: #008925;
+    --soft-green: #d1fae5;
 }

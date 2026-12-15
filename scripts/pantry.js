@@ -98,5 +98,5 @@ menuButton.addEventListener("click", () => {
 
 const statusMessage = document.querySelector("#status-message");
 if (window.location.search.includes("saved=true")) {
-  statusMessage.textContent = "Item was added to your pantry";
+  statusMessage.textContent = "An item was added to your pantry";
 }
