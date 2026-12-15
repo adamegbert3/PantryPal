@@ -42,6 +42,13 @@ async function fillFormForEditing() {
 
 fillFormForEditing();
 
+const menuButton = document.querySelector("#menu-button");
+const navMenu = document.querySelector("#nav-menu");
+
+menuButton.addEventListener("click", () => {
+  navMenu.classList.toggle("show");
+});
+
 //   const items = await getPantryItems();
 
 //   const existingItem = items.find(
@@ -98,5 +105,5 @@ const newItem = {
 }
   savePantryItems(items);
 
-  window.location.href = "pantry.html";
+  window.location.href = "pantry.html?saved=true";
 });

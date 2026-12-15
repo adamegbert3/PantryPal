@@ -88,3 +88,15 @@ confirmDeleteButton.addEventListener("click", async (event) => {
   deleteDialog.close();
   itemToDelete = null;
 });
+
+const menuButton = document.querySelector("#menu-button");
+const navMenu = document.querySelector("#nav-menu");
+
+menuButton.addEventListener("click", () => {
+  navMenu.classList.toggle("show");
+});
+
+const statusMessage = document.querySelector("#status-message");
+if (window.location.search.includes("saved=true")) {
+  statusMessage.textContent = "Item was added to your pantry";
+}

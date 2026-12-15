@@ -5,12 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PantryPal Homepage</title>
     <link rel="stylesheet" href="styles/style.css">
+    <script type="module" src="scripts/index.js"></script>
 </head>
 <body>
     <header>
     <h1>PantryPal</h1>
 
-    <nav>
+    <button id="menu-button" aria-label="Open navigation">
+        Menu
+    </button>
+
+    <nav id="nav-menu">
         <a href="index.html">Home</a>
         <a href="pantry.html">Pantry</a>
         <a href="shopping.html">Shopping List</a>
@@ -24,19 +29,15 @@
               <li>
                 <div class="total_items">
                   <p>Total Items</p>
-                  <p>15</p>
+                  <p id="total-items">15</p>
                 </div>
-                <div class="items_running_low">
-                  <p>Items Running Low</p>
-                  <p>3</p>
-                </div>
-                <div class="items_out_of_stock">
-                  <p>Items Out of Stock</p>
-                  <p>2</p>
+                <div class="attention_items">
+                  <p>Items Needing Attention</p>
+                  <p id="needs-attention">3</p>
                 </div>
                 <div class="items_in_shopping_list">
                   <p>Items in Shopping List</p>
-                  <p>15</p>
+                  <p id="shopping-items">15</p>
                 </div>
               </li>
             </ul>
