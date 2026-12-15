@@ -213,3 +213,17 @@ main button {
     cursor: pointer;
     font-size: 15px;
 }
+
+#menu-button p {
+    font-size: 12px;
+}
+#menu-button {
+    background-color: var(--text-color);
+    color: white;
+    border: none;
+    padding: 10px 10px 10px 10px;
+    margin: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
