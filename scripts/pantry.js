@@ -15,23 +15,37 @@ getPantryItems()
   pantryList.innerHTML = "<p>Your pantry is hungry.</p>";
   return;
 }
+for (const item of items) {
+const article = document.createElement("article");
+article.classList.add("pantry-item");
+const name = document.createElement("h3");
+name.textContent = item.name;
+article.append(name);
+const quantity = document.createElement("p");
+quantity.textContent = `Quantity: ${item.quantity}`;
+article.append(quantity);
+const location = document.createElement("p");
+location.textContent = `Location: ${item.location}`;
+article.append(location);
 
-    pantryList.innerHTML = items
-      .map(
-        (item) => `
-          <article class="pantry-item">
-            <h3>${item.name}</h3>
-            <p>Quantity: ${item.quantity}</p>
-            <p>Location: ${item.location}</p>
-            <a href="item.html?id=${item.id}">Edit</a>
-            <a href="shopping.html?item=${item.id}">Add to Shopping List</a>
-            <button class="delete-button" data-id="${item.id}">
-              Delete
-            </button>
-          </article>
-        `
-      )
-      .join("");
+pantryList.append(article);
+
+const editLink = document.createElement("a");
+editLink.textContent = "Edit";
+editLink.href = `item.html?id=${item.id}`;
+article.append(editLink);
+
+const shopCartLink = document.createElement("a");
+shopCartLink.textContent = "Add to shopping list";
+shopCartLink.href = `shopping.html?item=${item.id}`;
+article.append(shopCartLink);
+
+const removeButton = document.createElement("button");
+removeButton.textContent = "Delete";
+removeButton.className = "delete-button";
+removeButton.dataset.id = item.id;
+article.append(removeButton);
+}
   })
   .catch((error) => {
     pantryList.textContent = "Sorry, the pantry isn't loading.";
