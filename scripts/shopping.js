@@ -71,11 +71,11 @@ function saveShoppingData() {
 
 let shoppingData = [
     {
-        name: "Milk",
+        name: "Rice",
         checked: false
     },
     {
-        name: "Bread",
+        name: "Pepperoni",
         checked: false
     }
 ];

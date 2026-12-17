@@ -1,15 +1,14 @@
 @import url('variables.css');
 
 
-html {
+body {
     background-color: var(--background-color);
-    min-height: 100%;
 }
 
 header {
     background-color: var(--header-color);
     color: white;
-    padding: 1rem;
+    padding: 20px;
     text-align: center;
     display: flex;
     justify-content: space-between;
@@ -19,10 +18,10 @@ header {
 header a {
     color: white;
     text-decoration: none;
-    font-size: 1.2rem;
+    font-size: 16px;
     font-weight: bold;
     background-color: var(--secondary-color);
-    padding: 0.5rem 1rem;
+    padding: 16px 16px;
     border-radius: 5px;
 }
 
@@ -31,7 +30,7 @@ li div {
     justify-content: space-between;
     align-items: center;
     padding: 12px 12px, 12px, 12px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid white;
 }
 
 ul {
@@ -84,32 +83,32 @@ ul {
 
 * {
     box-sizing: border-box;
+    /* padding: 10px; */
 }
 
 body {
     margin: 0;
     color: var(--text-color);
     font-family: Arial, sans-serif;
+    padding: 10px;
 }
 
 main {
     width: 100%;
     max-width: 700px;
     margin: 0 auto;
-    padding: 1rem;
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    justify-content: center;
+    gap: 20px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    padding: 0.5rem;
+    padding: 10px;
 }
 
 input,
@@ -146,7 +145,7 @@ input {
     }
 }
 
-@keyframes popIn {
+ @keyframes popIn {
     from {
         opacity: 0;
         transform: scale(0.01);
@@ -158,6 +157,7 @@ input {
     }
 }
 
+
 main {
     animation: popIn 0.5s ease-out;
 }
@@ -165,7 +165,7 @@ main {
 #status-message {
     color: var(--success-color);
     font-weight: bold;
-    margin-bottom: 1rem;
+    margin-bottom: 10px;
 }
 
 .pantry-item a {
